@@ -76,7 +76,7 @@ def load_to_bigquery(data: pd.DataFrame) -> None:
     client = bigquery.Client(project=project_id)
     table_id = f"{project_id}.{dataset_id}.{table_name}"
 
-    # Create the dataset if it does not already exist
+    # Create the dataset if it does not already exist   
     dataset = bigquery.Dataset(f"{project_id}.{dataset_id}")
     dataset.location = os.getenv("BQ_LOCATION", "US")  # must match the location of an existing dataset
     client.create_dataset(dataset, exists_ok=True)
